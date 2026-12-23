@@ -6,6 +6,16 @@ name = "webbit"
 version = "0.2.0"
 edition = "2021"
 
+[features]
+# Compiles webbit's own sass at build time and exposes the css as `webbit::default_stylesheet()`,
+# so that an app gets the styles for webbit's components without setting up a build script itself.
+# Off by default: it pulls the sass compiler (`grass`) into the build graph.
+# Apps that build their own stylesheet with `webbit-style` do not need this.
+default-stylesheet = ["dep:webbit-style"]
+
+[build-dependencies]
+webbit-style = { path = "webbit-style", version = "0.2.0", optional = true }
+
 [dependencies]
 # code quality
 result_or_err = { git = "https://github.com/nykkl/result_or_err.git", tag = "0.1.0" }

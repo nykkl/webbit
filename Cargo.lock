@@ -704,6 +704,7 @@ dependencies = [
  "result_or_err",
  "wasm-bindgen",
  "web-sys",
+ "webbit-style",
 ]
 
 [[package]]

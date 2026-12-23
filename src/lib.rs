@@ -45,6 +45,28 @@ macro_rules! stylesheet {
 	};
 }
 
+/// The css for the components webbit ships, compiled from webbit's own sass at build time.
+///
+/// Webbit's components set their css classes themselves, so they only look right if this css (or
+/// an app stylesheet that `@use`s `webbit/components` in its place) is present in the document.
+/// Mount it with [`elements::style()`](crate::elements::style).
+///
+/// This is the batteries-included path. An app that wants to configure the styles instead should
+/// build its own stylesheet with `webbit-style` and mount that using [`stylesheet!`] -- it can set
+/// the sass variables webbit's components expose, and does not need this feature.
+///
+/// # Example
+/// ```rust,ignore
+/// on(&root, style(webbit::default_stylesheet()));
+/// ```
+///
+/// # Returns
+/// The compiled css.
+#[cfg(feature = "default-stylesheet")]
+pub fn default_stylesheet() -> &'static str {
+	include_str!(concat!(env!("OUT_DIR"), "/webbit-default.css"))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
